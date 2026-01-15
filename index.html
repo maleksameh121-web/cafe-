@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velvet Café</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .font-arabic {
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .gold-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #F4E4BA 50%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .bg-pattern {
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 40% 80%, rgba(212, 175, 55, 0.06) 0%, transparent 45%);
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(212, 175, 55, 0.25);
+    }
+    
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-luxury::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-luxury:hover::before {
+      left: 100%;
+    }
+    
+    .menu-item {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+    
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #1a1a1a;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #D4AF37;
+      border-radius: 4px;
+    }
+    
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-arabic">
+  <div id="app-wrapper" class="h-full w-full overflow-auto bg-pattern" style="background-color: #0D0D0D;"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-opacity-90" style="background-color: rgba(13, 13, 13, 0.95);">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #D4AF37, #8B7355);"><span class="text-2xl">☕</span>
+       </div><span id="nav-name" class="font-display text-2xl font-bold gold-gradient">Velvet Café</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="text-gray-300 hover:text-amber-400 transition-colors">الرئيسية</a> <a href="#menu" class="text-gray-300 hover:text-amber-400 transition-colors">القائمة</a> <a href="#about" class="text-gray-300 hover:text-amber-400 transition-colors">عنّا</a> <a href="#contact" class="text-gray-300 hover:text-amber-400 transition-colors">تواصل معنا</a>
+      </div><button id="mobile-menu-btn" class="md:hidden text-amber-400 text-2xl">☰</button>
+     </div>
+    </div>
+   </nav><!-- Mobile Menu -->
+   <div id="mobile-menu" class="fixed inset-0 z-40 hidden" style="background-color: rgba(13, 13, 13, 0.98);">
+    <div class="flex flex-col items-center justify-center h-full gap-8 text-xl"><a href="#home" class="text-gray-300 hover:text-amber-400 transition-colors mobile-link">الرئيسية</a> <a href="#menu" class="text-gray-300 hover:text-amber-400 transition-colors mobile-link">القائمة</a> <a href="#about" class="text-gray-300 hover:text-amber-400 transition-colors mobile-link">عنّا</a> <a href="#contact" class="text-gray-300 hover:text-amber-400 transition-colors mobile-link">تواصل معنا</a> <button id="close-menu" class="mt-8 text-amber-400 text-3xl">✕</button>
+    </div>
+   </div><!-- Hero Section -->
+   <section id="home" class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+    <div class="absolute top-20 right-10 w-72 h-72 rounded-full opacity-20 floating" style="background: radial-gradient(circle, #D4AF37 0%, transparent 70%);"></div>
+    <div class="absolute bottom-20 left-10 w-96 h-96 rounded-full opacity-10" style="background: radial-gradient(circle, #D4AF37 0%, transparent 70%);"></div>
+    <div class="text-center max-w-4xl mx-auto relative z-10">
+     <div class="mb-8 fade-in"><span class="text-6xl md:text-8xl">☕</span>
+     </div>
+     <h1 id="hero-title" class="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-6 fade-in stagger-1" style="color: #F5F5F5;">تجربة قهوة <span class="gold-gradient">استثنائية</span></h1>
+     <p id="hero-subtitle" class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto fade-in stagger-2">استمتع بأرقى أنواع القهوة المختارة بعناية في أجواء فاخرة تأخذك في رحلة من النكهات الساحرة</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in stagger-3"><a href="#menu" class="btn-luxury px-8 py-4 rounded-full font-bold text-black transition-all" style="background: linear-gradient(135deg, #D4AF37, #F4E4BA);"> استكشف القائمة </a> <a href="#contact" class="px-8 py-4 rounded-full font-bold border-2 transition-all hover:bg-amber-400 hover:text-black" style="border-color: #D4AF37; color: #D4AF37;"> احجز طاولتك </a>
+     </div>
+    </div>
+   </section><!-- Features -->
+   <section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="card-hover p-8 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-5xl mb-4">
+        🌿
+       </div>
+       <h3 class="font-display text-xl font-bold mb-3" style="color: #D4AF37;">مكونات طازجة</h3>
+       <p class="text-gray-400">نختار أجود حبوب البن من أفضل المزارع حول العالم</p>
+      </div>
+      <div class="card-hover p-8 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-5xl mb-4">
+        👨‍🍳
+       </div>
+       <h3 class="font-display text-xl font-bold mb-3" style="color: #D4AF37;">باريستا محترف</h3>
+       <p class="text-gray-400">فريق من أمهر صانعي القهوة لتقديم تجربة مثالية</p>
+      </div>
+      <div class="card-hover p-8 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-5xl mb-4">
+        ✨
+       </div>
+       <h3 class="font-display text-xl font-bold mb-3" style="color: #D4AF37;">أجواء فاخرة</h3>
+       <p class="text-gray-400">تصميم داخلي أنيق يجمع بين الفخامة والراحة</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Menu Section -->
+   <section id="menu" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16"><span class="text-amber-400 text-sm tracking-widest uppercase">قائمتنا المميزة</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-6" style="color: #F5F5F5;">اختيارات <span class="gold-gradient">فاخرة</span></h2>
+      <div class="divider w-24 mx-auto"></div>
+     </div><!-- Menu Categories -->
+     <div class="flex flex-wrap justify-center gap-4 mb-12"><button class="menu-tab active px-6 py-2 rounded-full transition-all" style="background-color: #D4AF37; color: #0D0D0D;" data-category="coffee">القهوة</button> <button class="menu-tab px-6 py-2 rounded-full border transition-all hover:bg-amber-400 hover:text-black" style="border-color: #D4AF37; color: #D4AF37;" data-category="desserts">الحلويات</button> <button class="menu-tab px-6 py-2 rounded-full border transition-all hover:bg-amber-400 hover:text-black" style="border-color: #D4AF37; color: #D4AF37;" data-category="drinks">المشروبات</button>
+     </div><!-- Menu Items -->
+     <div id="menu-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"><!-- Coffee Items -->
+      <div class="menu-category coffee">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">☕</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">إسبريسو إيطالي</h3>
+          </div>
+          <p class="text-gray-400 text-sm mb-3">قهوة غنية بنكهة مكثفة وكريمة ذهبية مثالية</p><span class="text-xs px-3 py-1 rounded-full" style="background-color: rgba(212, 175, 55, 0.2); color: #D4AF37;">الأكثر مبيعاً</span>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">50 ج.م</span>
+        </div>
+       </div>
+      </div>
+      <div class="menu-category coffee">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🥛</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">كابتشينو فيلفت</h3>
+          </div>
+          <p class="text-gray-400 text-sm">إسبريسو مع حليب مخفوق ورغوة حريرية ناعمة</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">40 ج.م</span>
+        </div>
+       </div>
+      </div>
+      <div class="menu-category coffee">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🍫</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">موكا بلجيكي</h3>
+          </div>
+          <p class="text-gray-400 text-sm">مزيج فاخر من الإسبريسو وشوكولاتة بلجيكية</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">60ج.م</span>
+        </div>
+       </div>
+      </div>
+      <div class="menu-category coffee">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🧊</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">آيس لاتيه</h3>
+          </div>
+          <p class="text-gray-400 text-sm">لاتيه مثلج منعش مع حليب كريمي</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">70ج.م</span>
+        </div>
+       </div>
+      </div><!-- Desserts -->
+      <div class="menu-category desserts hidden">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🍰</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">تشيز كيك نيويورك</h3>
+          </div>
+          <p class="text-gray-400 text-sm">كريمي وغني بصوص التوت الطازج</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">35ج.م</span>
+        </div>
+       </div>
+      </div>
+      <div class="menu-category desserts hidden">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🥐</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">كرواسون زبدة فرنسي</h3>
+          </div>
+          <p class="text-gray-400 text-sm">طازج من الفرن يومياً</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">18 ج.م</span>
+        </div>
+       </div>
+      </div><!-- Drinks -->
+      <div class="menu-category drinks hidden">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🍵</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">ماتشا لاتيه</h3>
+          </div>
+          <p class="text-gray-400 text-sm">شاي ماتشا ياباني أصلي مع حليب مخفوق</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">28 ج.م</span>
+        </div>
+       </div>
+      </div>
+      <div class="menu-category drinks hidden">
+       <div class="card-hover p-6 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+        <div class="flex justify-between items-start">
+         <div class="flex-1">
+          <div class="flex items-center gap-3 mb-2"><span class="text-2xl">🫖</span>
+           <h3 class="font-display text-xl font-bold" style="color: #F5F5F5;">شاي إيرل جراي</h3>
+          </div>
+          <p class="text-gray-400 text-sm">شاي أسود فاخر بنكهة البرغموت</p>
+         </div><span class="font-display text-2xl font-bold" style="color: #D4AF37;">16ج.م</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-20 px-6" style="background: linear-gradient(180deg, #0D0D0D 0%, #1a1510 100%);">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div><span class="text-amber-400 text-sm tracking-widest uppercase">قصتنا</span>
+       <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-6" style="color: #F5F5F5;">شغف <span class="gold-gradient">بالقهوة</span></h2>
+       <p id="about-text" class="text-gray-400 text-lg leading-relaxed mb-6">منذ عام 2015، نقدم لعملائنا تجربة قهوة استثنائية تجمع بين الأصالة والفخامة. نختار حبوب البن بعناية فائقة من أرقى المزارع حول العالم، ونحمصها بخبرة لنقدم لكم فنجاناً يروي قصة من الشغف والإتقان.</p>
+       <div class="grid grid-cols-3 gap-4 mt-8">
+        <div class="text-center"><span class="font-display text-3xl font-bold" style="color: #D4AF37;">+10</span>
+         <p class="text-gray-400 text-sm mt-1">سنوات خبرة</p>
+        </div>
+        <div class="text-center"><span class="font-display text-3xl font-bold" style="color: #D4AF37;">+50K</span>
+         <p class="text-gray-400 text-sm mt-1">عميل سعيد</p>
+        </div>
+        <div class="text-center"><span class="font-display text-3xl font-bold" style="color: #D4AF37;">+30</span>
+         <p class="text-gray-400 text-sm mt-1">نوع قهوة</p>
+        </div>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="rounded-2xl p-8 relative overflow-hidden" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.3);">
+        <div class="absolute top-0 right-0 w-32 h-32 opacity-20" style="background: radial-gradient(circle, #D4AF37 0%, transparent 70%);"></div>
+        <div class="text-center py-8">
+         <div class="text-8xl mb-6">
+          ☕
+         </div>
+         <div class="font-display text-2xl gold-gradient font-bold mb-4">
+          Velvet Café
+         </div>
+         <p class="text-gray-400">حيث تلتقي الفخامة بالنكهة</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-20 px-6">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16"><span class="text-amber-400 text-sm tracking-widest uppercase">تواصل معنا</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold mt-4 mb-6" style="color: #F5F5F5;">نسعد <span class="gold-gradient">بزيارتكم</span></h2>
+      <div class="divider w-24 mx-auto"></div>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="card-hover p-6 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-4xl mb-4">
+        📍
+       </div>
+       <h3 class="font-bold mb-2" style="color: #D4AF37;">العنوان</h3>
+       <p id="address-display" class="text-gray-400 text-sm">شارع السودان، الجيزه</p>
+      </div>
+      <div class="card-hover p-6 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-4xl mb-4">
+        📞
+       </div>
+       <h3 class="font-bold mb-2" style="color: #D4AF37;">الهاتف</h3>
+       <p id="phone-display" class="text-gray-400 text-sm">01117964294</p>
+      </div>
+      <div class="card-hover p-6 rounded-2xl text-center" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+       <div class="text-4xl mb-4">
+        🕐
+       </div>
+       <h3 class="font-bold mb-2" style="color: #D4AF37;">ساعات العمل</h3>
+       <p class="text-gray-400 text-sm">9 ص - 12 م<br>
+        يومياً</p>
+      </div>
+     </div><!-- Reservation Form -->
+     <div class="card-hover p-8 rounded-2xl" style="background: linear-gradient(145deg, #1a1a1a, #0f0f0f); border: 1px solid rgba(212, 175, 55, 0.2);">
+      <h3 class="font-display text-2xl font-bold mb-6 text-center" style="color: #F5F5F5;">احجز طاولتك</h3>
+      <form id="reservation-form" class="space-y-4">
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="name" class="block text-gray-400 text-sm mb-2">الاسم</label> <input type="text" id="name" class="w-full px-4 py-3 rounded-lg bg-black border focus:outline-none focus:border-amber-400 transition-colors" style="border-color: rgba(212, 175, 55, 0.3); color: #F5F5F5;" placeholder="اسمك الكريم">
+        </div>
+        <div><label for="phone" class="block text-gray-400 text-sm mb-2">رقم الجوال</label> <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg bg-black border focus:outline-none focus:border-amber-400 transition-colors" style="border-color: rgba(212, 175, 55, 0.3); color: #F5F5F5;" placeholder="">
+        </div>
+       </div>
+       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div><label for="date" class="block text-gray-400 text-sm mb-2">التاريخ</label> <input type="date" id="date" class="w-full px-4 py-3 rounded-lg bg-black border focus:outline-none focus:border-amber-400 transition-colors" style="border-color: rgba(212, 175, 55, 0.3); color: #F5F5F5;">
+        </div>
+        <div><label for="guests" class="block text-gray-400 text-sm mb-2">عدد الأشخاص</label> <select id="guests" class="w-full px-4 py-3 rounded-lg bg-black border focus:outline-none focus:border-amber-400 transition-colors" style="border-color: rgba(212, 175, 55, 0.3); color: #F5F5F5;"> <option value="1">شخص واحد</option> <option value="2">شخصان</option> <option value="3">3 أشخاص</option> <option value="4">4 أشخاص</option> <option value="5">5 أشخاص</option> <option value="6">6+ أشخاص</option> </select>
+        </div>
+       </div><button type="submit" class="btn-luxury w-full py-4 rounded-lg font-bold text-black transition-all" style="background: linear-gradient(135deg, #D4AF37, #F4E4BA);"> تأكيد الحجز </button>
+      </form>
+      <div id="form-success" class="hidden text-center py-8">
+       <div class="text-5xl mb-4">
+        ✅
+       </div>
+       <p class="text-xl" style="color: #D4AF37;">تم استلام حجزك بنجاح!</p>
+       <p class="text-gray-400 mt-2">سنتواصل معك قريباً للتأكيد</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-6" style="background-color: #0a0a0a;">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, #D4AF37, #8B7355);"><span class="text-xl">☕</span>
+       </div><span id="footer-name" class="font-display text-xl font-bold gold-gradient">Velvet Café</span>
+      </div>
+      <div class="flex gap-6"><a href="https://x.com/MalekSameh49884"" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-amber-400 hover:text-black" style="background-color: rgba(212, 175, 55, 0.2); color: #D4AF37;">𝕏</a> <a href="https://instagram.com/malek154746" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-amber-400 hover:text-black" style="background-color: rgba(212, 175, 55, 0.2); color: #D4AF37;">📸</a> <a href="#@" class="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-amber-400 hover:text-black" style="background-color: rgba(212, 175, 55, 0.2); color: #D4AF37;">📘</a>
+      </div>
+      <p class="text-gray-500 text-sm">© 2026 Velvet Café. جميع الحقوق محفوظة</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      cafe_name: 'Velvet Café',
+      hero_title: 'تجربة قهوة استثنائية',
+      hero_subtitle: 'استمتع بأرقى أنواع القهوة المختارة بعناية في أجواء فاخرة تأخذك في رحلة من النكهات الساحرة',
+      about_text: 'منذ عام 2015، نقدم لعملائنا تجربة قهوة استثنائية تجمع بين الأصالة والفخامة. نختار حبوب البن بعناية فائقة من أرقى المزارع حول العالم، ونحمصها بخبرة لنقدم لكم فنجاناً يروي قصة من الشغف والإتقان.',
+      phone_number: '01117964294',
+      address: 'شارع السودان، الجيزه',
+      background_color: '#0D0D0D',
+      card_color: '#1a1a1a',
+      text_color: '#F5F5F5',
+      primary_color: '#D4AF37',
+      secondary_color: '#8B7355'
+    };
+
+    async function onConfigChange(config) {
+      const cafeName = config.cafe_name || defaultConfig.cafe_name;
+      const heroTitle = config.hero_title || defaultConfig.hero_title;
+      const heroSubtitle = config.hero_subtitle || defaultConfig.hero_subtitle;
+      const aboutText = config.about_text || defaultConfig.about_text;
+      const phone = config.phone_number || defaultConfig.phone_number;
+      const address = config.address || defaultConfig.address;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const cardColor = config.card_color || defaultConfig.card_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+
+      document.getElementById('nav-name').textContent = cafeName;
+      document.getElementById('footer-name').textContent = cafeName;
+      
+      const heroTitleEl = document.getElementById('hero-title');
+      heroTitleEl.innerHTML = heroTitle.includes('استثنائية') 
+        ? heroTitle.replace('استثنائية', '<span class="gold-gradient">استثنائية</span>')
+        : heroTitle;
+      
+      document.getElementById('hero-subtitle').textContent = heroSubtitle;
+      document.getElementById('about-text').textContent = aboutText;
+      document.getElementById('phone-display').textContent = phone;
+      document.getElementById('address-display').textContent = address;
+
+      document.getElementById('app-wrapper').style.backgroundColor = bgColor;
+      document.querySelectorAll('.card-hover').forEach(el => {
+        el.style.background = `linear-gradient(145deg, ${cardColor}, ${bgColor})`;
+      });
+      
+      document.querySelectorAll('h1, h2, h3').forEach(el => {
+        if (!el.classList.contains('gold-gradient')) {
+          el.style.color = textColor;
+        }
+      });
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => { config.card_color = value; window.elementSdk.setConfig({ card_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['cafe_name', config.cafe_name || defaultConfig.cafe_name],
+        ['hero_title', config.hero_title || defaultConfig.hero_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['phone_number', config.phone_number || defaultConfig.phone_number],
+        ['address', config.address || defaultConfig.address]
+      ]);
+    }
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const closeMenuBtn = document.getElementById('close-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+    });
+
+    closeMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Menu tabs
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuCategories = document.querySelectorAll('.menu-category');
+
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const category = tab.dataset.category;
+        
+        menuTabs.forEach(t => {
+          t.style.backgroundColor = 'transparent';
+          t.style.color = '#D4AF37';
+          t.style.borderColor = '#D4AF37';
+        });
+        
+        tab.style.backgroundColor = '#D4AF37';
+        tab.style.color = '#0D0D0D';
+        
+        menuCategories.forEach(item => {
+          if (item.classList.contains(category)) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Reservation form
+    const form = document.getElementById('reservation-form');
+    const formSuccess = document.getElementById('form-success');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('hidden');
+      formSuccess.classList.remove('hidden');
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bcd0f4f46551b3e',t:'MTc2ODIyNTE2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
